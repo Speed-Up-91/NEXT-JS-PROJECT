@@ -19,7 +19,7 @@ export default function Footer() {
 
         <div>
           <h3 className="text-white font-bold mb-4">
-            Quick Access
+            Pages
           </h3>
           <div className="flex flex-col gap-3 text-sm">
             <Link href="/" className="hover:text-cyan-400">Home</Link>

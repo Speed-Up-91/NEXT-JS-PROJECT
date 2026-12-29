@@ -1,9 +1,11 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/Components/Navbar";
-import Home from "./page";
 import { Toaster } from "react-hot-toast";
 import Footer from "@/Components/Footer";
+import Home from "@/Components/Home";
+import { Provider } from "react-redux";
+import store from "@/Store";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,11 +29,12 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="relative mt-18.75">
-        <Navbar />
-        <Home />
-        {children}
-        <Footer />
-        <Toaster />
+        <Provider store={store}>
+          <Navbar />
+          {children}
+          <Footer />
+          <Toaster />
+        </Provider>
       </body>
     </html>
   );

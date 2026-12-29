@@ -5,40 +5,55 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
 export default function Login() {
-  const router = useRouter()
+  const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  if (localStorage.getItem("token")) {
+    return (
+      <div className="m-auto flex items-center justify-center flex-col">
+        <p className="text-gray-600 transition-colors text-2xl font-bold text-center">
+          You are login
+        </p>
+        <Link
+          className="text-cyan-600 underline hover:text-cyan-700 transition-colors text-2xl font-bold text-center"
+          href={"/products"}
+        >
+          See products!
+        </Link>
+      </div>
+    );
+  }
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true)
+    setLoading(true);
     try {
       const res = await fetch("https://dummyjson.com/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        username:username,
-        password:password
-      })
-    });
-    const data = await res.json()
-    setLoading(false)
-    if(!data?.accessToken){
-      if(data?.message == "Invalid credentials"){
-        notify("error","Username or Password is incorect")
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: username,
+          password: password,
+        }),
+      });
+      const data = await res.json();
+      setLoading(false);
+      if (!data?.accessToken) {
+        if (data?.message == "Invalid credentials") {
+          notify("error", "Username or Password is incorect");
+        } else {
+          notify("error", "error");
+        }
       }
-      notify("error","error")
-      return
-    }
-    notify("success","login successfuly")
-    router.push('/')
+      notify("success", "login successfuly");
+      localStorage.setItem("token", data?.accessToken);
+      router.push("/");
     } catch (error) {
-      setLoading(false)
-      if(error == "TypeError: Failed to fetch"){
-        notify("error","connection error")
+      setLoading(false);
+      if (error == "TypeError: Failed to fetch") {
+        notify("error", "connection error");
       }
     }
-    
   };
 
   return (
